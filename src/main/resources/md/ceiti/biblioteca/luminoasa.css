@@ -1,0 +1,13 @@
+.root {
+    /* specifice temei luminoase */
+    -culoare-fundal: #ECF0F1;
+    -culoare-panou: #FFFFFF;
+    -culoare-tabel: #FFFFFF;
+    -culoare-rand-alt: #FFFFFF;
+    -culoare-text: #2C3E50;
+    -culoare-titlu: #16A085;
+    -culoare-antet: #34495E;
+    -culoare-hover: #ECF0F1;
+    -culoare-bara: #2C3E50;
+    -culoare-indicator: #1ABC9C;
+}

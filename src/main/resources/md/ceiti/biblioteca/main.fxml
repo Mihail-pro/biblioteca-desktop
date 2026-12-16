@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.CheckMenuItem?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.skin.TabPaneSkin.TabContentRegion?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="md.ceiti.biblioteca.MainController">
+
+    <top>
+        <MenuBar>
+            <Menu text="_Fișier">
+                <MenuItem text="Nou" accelerator="Shortcut+N" onAction="#onNou"/>
+                <MenuItem fx:id="miSalveaza" text="Salvează" accelerator="Shortcut+S" onAction="#onSalveaza"/>
+                <MenuItem fx:id="miSterge" text="Șterge..." onAction="#onSterge"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Ieșire" accelerator="Shortcut+Q" onAction="#onIesire"/>
+            </Menu>
+
+            <Menu text="_Vizualizare">
+                <CheckMenuItem fx:id="miTemaIntunecata" text="Temă întunecată" accelerator="Shortcut+T" onAction="#onTema"/>
+            </Menu>
+
+            <Menu text="_Ajutor">
+                <MenuItem text="Despre" accelerator="F1" onAction="#onDespre"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <center>
+        <VBox spacing="10" styleClass="zona-principala">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <VBox spacing="8" styleClass="panou,formular">
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Label fx:id="lblModFormular" styleClass="titlu-panou"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Nou" onAction="#onNou" styleClass="secundar"/>
+                    <Button fx:id="btnSalveaza" text="Salvează" onAction="#onSalveaza" defaultButton="true"/>
+                    <Button fx:id="btnSterge" text="Șterge" onAction="#onSterge" styleClass="pericol"/>
+                </HBox>
+
+                <GridPane hgap="10" vgap="2">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="45"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="40"/>
+                        <ColumnConstraints minWidth="85"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Titlu:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtTitlu" promptText="ex. Ion" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Autor:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                    <TextField fx:id="txtAutor" promptText="ex. Liviu Rebreanu" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                    <Label fx:id="lblEroareTitlu" styleClass="eroare" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="An:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtAn" promptText="1450 - anul curent" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Disponibilă:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                    <CheckBox fx:id="chkDisponibila" text="se află în bibliotecă" selected="true" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                    <Label fx:id="lblEroareAn" styleClass="eroare" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Căutare: " styleClass="text-bold"/>
+                <TextField fx:id="txtCautare" promptText="titlu, autor sau an ..." HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <ScrollPane fx:id="scrollLista" styleClass="lista" fitToWidth="true" fitToHeight="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                <TableView fx:id="tabel" minHeight="150">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colTitlu" text="Titlu" prefWidth="330"/>
+                        <TableColumn fx:id="colAutor" text="Autor" prefWidth="230"/>
+                        <TableColumn fx:id="colAn" text="Anul publicării" prefWidth="80"/>
+                        <TableColumn fx:id="colDisponibila" text="Disponibilă" prefWidth="110"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                    </columnResizePolicy>
+                    <placeholder>
+                        <Label text="Nu am găsit nicio carte."/>
+                    </placeholder>
+                </TableView>
+            </ScrollPane>
+
+            <VBox spacing="6" styleClass="panou, detalii">
+                <Label text="Detalii carte" styleClass="titlu-panou"/>
+                <StackPane alignment="CENTER_LEFT" minHeight="52">
+                    <Label fx:id="lblFaraSelectie" styleClass="text-secundar" text="Faceți click pe o carte din listă pentru a vedea detaliile ei."/>
+                    <HBox fx:id="boxDetalii" spacing="28" alignment="CENTER_LEFT" visible="false">
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label fx:id="lblDetTitlu" styleClass="detalii-titlu"/>
+                            <Label fx:id="lblDetAutor" styleClass="detalii-autor"/>
+                        </VBox>
+                        <VBox spacing="2">
+                            <Label fx:id="lblDetAn"/>
+                            <Label fx:id="lblDetId" styleClass="text-secundar"/>
+                        </VBox>
+                        <Label fx:id="lblDetStare" styleClass="insigma"/>
+                    </HBox>
+                </StackPane>
+            </VBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="20" alignment="CENTER_LEFT" styleClass="bara-stare">
+            <Label fx:id="lblDisponibile" styleClass="indicator"/>
+            <Label fx:id="lblMesaj"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

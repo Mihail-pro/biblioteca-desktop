@@ -1,0 +1,233 @@
+/* Reguli comune pentru ambele teme.
+   Culorile specifice fiecarei teme sunt in luminoasa.css si intunecata.css. */
+.root {
+    /* aceleasi in ambele teme */
+    -culoare-alb: #FFFFFF;
+    -culoare-gri: #95A5A6;
+    -culoare-accent: #1ABC9C;
+    -culoare-albastru: #3498DB;
+    -culoare-rosu: #E74C3C;
+    -culoare-umbra: rgba(0, 0, 0, 0.15);
+
+    -fx-base: -culoare-panou;
+    -fx-background: -culoare-fundal;
+    -fx-control-inner-background: -culoare-tabel;
+    -fx-control-inner-background-alt: -culoare-rand-alt;
+    -fx-accent: -culoare-accent;
+    -fx-selection-bar: -culoare-albastru;
+    -fx-selection-bar-non-focused: -culoare-albastru;
+    -fx-focus-color: -culoare-albastru;
+    -fx-faint-focus-color: transparent;
+    -fx-background-color: -culoare-fundal;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+/* derive(culoare, -20%) = aceeasi culoare, cu 20% mai inchisa */
+.button {
+    -fx-background-color: -culoare-accent;
+    -fx-text-fill: -culoare-alb;
+    -fx-background-radius: 6;
+    -fx-padding: 6 16;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, -culoare-umbra, 4, 0, 0, 1);
+}
+
+.button:hover {
+    -fx-background-color: derive(-culoare-accent, -20%);
+}
+
+.button.secundar {
+    -fx-background-color: -culoare-albastru;
+}
+
+.button.secundar:hover {
+    -fx-background-color: derive(-culoare-albastru, -20%);
+}
+
+.button.pericol {
+    -fx-background-color: -culoare-rosu;
+}
+
+.button.pericol:hover {
+    -fx-background-color: derive(-culoare-rosu, -20%);
+}
+
+.zona-principala .label,
+.check-box {
+    -fx-text-fill: -culoare-text;
+}
+
+.zona-principala .label.text-bold {
+    -fx-font-weight: bold;
+}
+
+.zona-principala .label.text-secundar {
+    -fx-text-fill: -culoare-gri;
+}
+
+.panou {
+    -fx-background-color: -culoare-panou;
+    -fx-background-radius: 8;
+    -fx-border-color: -culoare-gri;
+    -fx-border-radius: 8;
+    -fx-padding: 10 14;
+    -fx-effect: dropshadow(gaussian, -culoare-umbra, 10, 0, 0, 2);
+}
+
+.panou.formular {
+    -fx-border-color: -culoare-gri -culoare-gri -culoare-gri -culoare-accent;
+    -fx-border-width: 1 1 1 4;
+}
+
+.panou.detalii {
+    -fx-border-color: -culoare-gri -culoare-gri -culoare-gri -culoare-albastru;
+    -fx-border-width: 1 1 1 4;
+}
+
+.zona-principala .label.titlu-panou {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -culoare-titlu;
+}
+
+.zona-principala .label.eroare {
+    -fx-text-fill: -culoare-rosu;
+    -fx-font-size: 11px;
+}
+
+.text-field {
+    -fx-background-radius: 5;
+    -fx-prompt-text-fill: -culoare-gri;
+}
+
+.text-field:eroare {
+    -fx-border-color: -culoare-rosu;
+    -fx-border-radius: 5;
+    -fx-border-width: 1.5;
+}
+
+.scroll-pane.lista {
+    -fx-background-color: -culoare-gri;
+    -fx-background-radius: 8;
+    -fx-padding: 1;
+    -fx-effect: dropshadow(gaussian, -culoare-umbra, 10, 0, 0, 2);
+}
+
+.scroll-pane.lista>.viewport {
+    -fx-background-color: transparent;
+}
+
+.table-view {
+    -fx-background-color: -fx-control-inner-background;
+    -fx-background-radius: 7;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -culoare-antet;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent -culoare-fundal -culoare-accent transparent;
+    -fx-border-width: 0 1 2 0;
+}
+
+.zona-principala .table-view .column-header .label {
+    -fx-text-fill: -culoare-alb;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-cell-size: 26px;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background: -culoare-hover;
+}
+
+.table-row-cell:filled:selected,
+.table-row-cell:filled:selected:hover {
+    -fx-background: -culoare-albastru;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: -culoare-alb;
+}
+
+.table-row-cell:indisponibila .table-cell {
+    -fx-text-fill: -culoare-gri;
+    -fx-font-style: italic;
+}
+
+.table-row-cell:indisponibila:selected .table-cell {
+    -fx-text-fill: -culoare-alb;
+}
+
+.zona-principala .label.detalii-titlu {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.zona-principala .label.detalii-autor {
+    -fx-font-style: italic;
+    -fx-text-fill: -culoare-gri;
+}
+
+.zona-principala .label.insigna {
+    -fx-background-color: -culoare-accent;
+    -fx-text-fill: -culoare-alb;
+    -fx-background-radius: 12;
+    -fx-font-weight: bold;
+    -fx-padding: 4 14;
+}
+
+.zona-principala .label.insigna:indisponibila {
+    -fx-background-color: -culoare-rosu;
+}
+
+.bara-stare {
+    -fx-background-color: -culoare-bara;
+    -fx-padding: 6 12;
+}
+
+.bara-stare .label {
+    -fx-text-fill: -culoare-alb;
+}
+
+.bara-stare .label.indicator {
+    -fx-text-fill: -culoare-indicator;
+    -fx-font-weight: bold;
+}
+
+.despre {
+    -fx-background-color: -culoare-panou;
+}
+
+.ghid {
+    -fx-fill: -culoare-text;
+    -fx-font-size: 13px;
+}
+
+.ghid-titlu {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-fill: -culoare-titlu;
+}
+
+.ghid-subtitlu {
+    -fx-font-style: italic;
+    -fx-fill: -culoare-gri;
+}
+
+.ghid-sectiune {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.ghid-bold {
+    -fx-font-weight: bold;
+}

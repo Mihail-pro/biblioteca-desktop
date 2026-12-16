@@ -1,0 +1,13 @@
+.root {
+    /* specifice temei intunecate */
+    -culoare-fundal: #2C3E50;
+    -culoare-panou: #34495E;
+    -culoare-tabel: #2C3E50;
+    -culoare-rand-alt: #34495E;
+    -culoare-text: #ECF0F1;
+    -culoare-titlu: #1ABC9C;
+    -culoare-antet: #16A085;
+    -culoare-hover: #16A085;
+    -culoare-bara: #16A085;
+    -culoare-indicator: #FFFFFF;
+}
